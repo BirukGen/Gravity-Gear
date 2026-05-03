@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  />
+  <title>Axum Shift — Axumit Studios</title>
+  <meta
+    name="description"
+    content="Axum Shift — a gravity-flip runner by Axumit Studios."
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Splash -->
+  <section id="splash" class="screen active">
+    <div class="logo-ring"></div>
+    <h1 class="studio-title">AXUMIT STUDIOS</h1>
+    <p class="studio-sub">Forging Worlds • Building Futures</p>
+  </section>
+
+  <!-- Main Menu -->
+  <section id="menu" class="screen hidden">
+    <div class="menu-panel">
+      <h1 class="game-title">AXUM SHIFT</h1>
+      <p class="tagline">Ancient Power • Future Motion</p>
+
+      <div class="menu-buttons">
+        <button id="playBtn" class="btn gold">PLAY</button>
+        <button id="levelBtn" class="btn">LEVELS</button>
+        <button id="skinsBtn" class="btn">SKINS</button>
+        <button id="settingsBtn" class="btn">SETTINGS</button>
+      </div>
+
+      <div class="save-box">
+        <span>Best Distance:</span>
+        <strong id="bestScoreText">0</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Level Select -->
+  <section id="levels" class="screen hidden">
+    <div class="panel">
+      <h2>LEVEL SELECT</h2>
+
+      <div class="level-grid">
+        <button class="level-card unlocked" data-level="1">
+          <span>01</span>
+          <small>Stone Gate</small>
+        </button>
+
+        <button class="level-card locked" data-level="2">
+          <span>02</span>
+          <small>Sun Rift</small>
+        </button>
+
+        <button class="level-card locked" data-level="3">
+          <span>03</span>
+          <small>Sky Obelisk</small>
+        </button>
+      </div>
+
+      <button class="btn backBtn">BACK</button>
+    </div>
+  </section>
+
+  <!-- Skins -->
+  <section id="skins" class="screen hidden">
+    <div class="panel">
+      <h2>SKINS</h2>
+
+      <div class="skin-grid">
+        <button class="skin-card selected" data-skin="gold">Gold Core</button>
+        <button class="skin-card" data-skin="cyan">Sky Core</button>
+        <button class="skin-card" data-skin="ruby">Ruby Core</button>
+      </div>
+
+      <button class="btn backBtn">BACK</button>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="settings" class="screen hidden">
+    <div class="panel">
+      <h2>SETTINGS</h2>
+
+      <div class="setting-row">
+        <label for="musicVol">Music</label>
+        <input id="musicVol" type="range" min="0" max="1" step="0.05" value="0.6" />
+      </div>
+
+      <div class="setting-row">
+        <label for="sfxVol">SFX</label>
+        <input id="sfxVol" type="range" min="0" max="1" step="0.05" value="0.8" />
+      </div>
+
+      <button class="btn backBtn">BACK</button>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <span id="distanceText">0</span>
+      <small>METERS</small>
+    </div>
+
+    <div class="hud-center">
+      <div class="progress-wrap">
+        <div id="progressBar"></div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <button id="pauseBtn" class="mini-btn">II</button>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <section id="pauseMenu" class="overlay hidden">
+    <div class="panel small">
+      <h2>PAUSED</h2>
+      <button id="resumeBtn" class="btn gold">RESUME</button>
+      <button id="quitBtn" class="btn">QUIT</button>
+    </div>
+  </section>
+
+  <!-- Game Over -->
+  <section id="gameOver" class="overlay hidden">
+    <div class="panel small">
+      <h2>RUN ENDED</h2>
+      <p>Distance: <strong id="finalScore">0</strong></p>
+      <button id="retryBtn" class="btn gold">RETRY</button>
+      <button id="menuBtn" class="btn">MENU</button>
+    </div>
+  </section>
+
+  <!-- Touch Control -->
+  <button id="touchFlip" aria-label="Flip Gravity"></button>
+
+  <!-- Canvas -->
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Audio hooks -->
+  <audio id="bgMusic" loop></audio>
+  <audio id="flipSound"></audio>
+  <audio id="hitSound"></audio>
+  <audio id="checkpointSound"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
